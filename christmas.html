@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas My Love</title>
+    <style>
+        /* --- 1. 升级版动态背景 --- */
+        body {
+            margin: 0;
+            padding: 0;
+            /* 动态流动的极光背景 */
+            background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1a1a2e, #3a1c71);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Microsoft YaHei', 'Arial', sans-serif; /* 使用更好看的字体 */
+            color: white;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- 2. 发光圣诞树 (CSS) --- */
+        .tree-container {
+            position: relative;
+            margin-bottom: 30px;
+            /* 给整棵树加一个柔和的绿色光晕 */
+            filter: drop-shadow(0 0 20px rgba(40, 167, 69, 0.5));
+            animation: floatTree 4s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        /* 发光星星 */
+        .star {
+            width: 0; height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 24px solid #ffd700;
+            position: absolute;
+            top: -24px; left: 50%;
+            transform: translateX(-50%);
+            /* 强烈的金色光晕 */
+            filter: drop-shadow(0 0 15px #ffd700);
+            z-index: 10;
+            animation: twinkleStar 2s infinite alternate;
+        }
+
+        /* 树层增加到4层，更茂盛 */
+        .layer {
+            width: 0; height: 0;
+            border-left: solid transparent;
+            border-right: solid transparent;
+            border-bottom: solid #0f5e2f;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+        /* 使用渐变色让树更有层次感 */
+        .l1 { border-width: 0 40px 50px 40px; border-bottom-color: #146c36; margin-top: 0; z-index: 4;}
+        .l2 { border-width: 0 50px 60px 50px; border-bottom-color: #1a8244; margin-top: -35px; z-index: 3;}
+        .l3 { border-width: 0 60px 70px 60px; border-bottom-color: #229952; margin-top: -45px; z-index: 2;}
+        .l4 { border-width: 0 70px 80px 70px; border-bottom-color: #28a75e; margin-top: -55px; z-index: 1;}
+
+        .trunk {
+            width: 26px; height: 40px;
+            background: linear-gradient(to right, #5e3a0c, #8B4513); /* 树干渐变 */
+            margin: -10px auto 0;
+            border-radius: 0 0 5px 5px;
+        }
+
+        /* 升级版彩灯：自带光晕 */
+        .bauble {
+            position: absolute;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            z-index: 5;
+            animation: flashLights 2.5s infinite;
+        }
+        /* 红色灯 */
+        .b-red { background: radial-gradient(circle at 30% 30%, #ffcccc, #ff0000); box-shadow: 0 0 10px #ff0000; }
+        /* 金色灯 */
+        .b-gold { background: radial-gradient(circle at 30% 30%, #ffffcc, #ffd700); box-shadow: 0 0 10px #ffd700; }
+        /* 蓝色灯 */
+        .b-blue { background: radial-gradient(circle at 30% 30%, #ccccff, #0000ff); box-shadow: 0 0 10px #0000ff; }
+
+        /* 彩灯位置 */
+        .p1 { top: 25px; left: -15px; animation-delay: 0s; }
+        .p2 { top: 35px; left: 15px; animation-delay: 0.5s; }
+        .p3 { top: 15px; left: 0px; animation-delay: 1s; }
+        .p4 { top: 40px; left: -25px; animation-delay: 1.5s; }
+        .p5 { top: 45px; left: 25px; animation-delay: 2s; }
+
+
+        /* --- 3. 磨砂玻璃信件卡片 --- */
+        .card-container {
+            z-index: 10;
+            width: 85%;
+            max-width: 450px;
+            /* 初始状态隐藏，点击后显示 */
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* 卡片显示时的状态 */
+        .card-container.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .message-box {
+            text-align: left; /* 文字左对齐更有信件感 */
+            padding: 30px;
+            /* 升级版磨砂玻璃效果 */
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        h1 {
+            font-size: 2.2em;
+            margin: 0 0 20px 0;
+            text-align: center;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            font-family: 'Georgia', serif;
+        }
+
+        #typewriter {
+            font-size: 1.15em;
+            line-height: 1.8;
+            min-height: 150px;
+            color: #fffbfb;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            white-space: pre-wrap; /* 保留空格和换行 */
+        }
+
+        /* --- 4. 动画定义 --- */
+        @keyframes twinkleStar { 0% { opacity: 0.7; transform: translateX(-50%) scale(1); } 100% { opacity: 1; transform: translateX(-50%) scale(1.15); filter: drop-shadow(0 0 25px #ffd700); } }
+        @keyframes flashLights { 0%, 100% { opacity: 1; filter: brightness(1.2); } 50% { opacity: 0.5; filter: brightness(0.8); } }
+        @keyframes floatTree { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+        /* 雪花画布 */
+        canvas { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1;}
+
+        /* 开始按钮 */
+        .start-btn-container {
+            position: absolute;
+            top: 65%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            transition: all 0.5s;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 5px 25px rgba(255, 75, 43, 0.5);
+            transition: all 0.3s;
+            animation: pulseBtn 2s infinite;
+        }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 8px 35px rgba(255, 75, 43, 0.7); }
+        @keyframes pulseBtn { 0% { box-shadow: 0 0 0 0 rgba(255, 75, 43, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(255, 75, 43, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 75, 43, 0); } }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="snowCanvas"></canvas>
+
+    <div class="tree-container" id="mainTree">
+        <div class="star"></div>
+        <div class="layer l1">
+            <div class="bauble b-red p3"></div>
+        </div>
+        <div class="layer l2">
+             <div class="bauble b-gold p1"></div>
+             <div class="bauble b-blue p2"></div>
+        </div>
+        <div class="layer l3">
+            <div class="bauble b-red p4"></div>
+             <div class="bauble b-gold p5"></div>
+        </div>
+        <div class="layer l4"></div>
+        <div class="trunk"></div>
+    </div>
+
+    <div class="start-btn-container" id="startBtnArea">
+        <button class="btn" onclick="startSurprise()">点击接收圣诞祝福 🎁</button>
+    </div>
+
+    <div class="card-container" id="letterCard">
+        <div class="message-box">
+            <h1>Merry Christmas!</h1>
+            <div id="typewriter"></div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://sf6-cdn-tos.douyinstatic.com/obj/ies-music/7170534431801838339.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // --- 1. 个性化配置区 (重点修改这里!) ---
+        const config = {
+            // \n 是换行符，请保留
+            loveLetter: "亲爱的雷嘉熙：\n\n圣诞快乐！🎄✨\n\n我想在这个特别的夜晚告诉你，\n你就是我平淡生活里最亮的星星。\n\n虽然这只是一棵代码画的树，\n但它每一行的逻辑里，\n都藏着我有些笨拙、但绝对真诚的爱意。\n\n愿你的世界永远温暖、明亮。\n\n—— 永远爱你的某人",
+            typeSpeed: 120, // 打字速度        
+};
+
+        // --- 2. 交互逻辑 ---
+        let isStarted = false;
+
+        function startSurprise() {
+            if (isStarted) return;
+            isStarted = true;
+
+            // 播放音乐 (尝试解决浏览器自动播放限制)
+            const audio = document.getElementById("bgMusic");
+            audio.volume = 0.6; // 设置音量
+            audio.play().then(() => {
+                console.log("音乐开始播放");
+            }).catch(error => {
+                 console.log("音乐播放受阻，可能是浏览器策略", error);
+                 // 如果自动播放失败，可以提示用户手动开启，或者就这样无声运行
+            });
+            
+            // 1. 隐藏按钮，树向上移动一点
+            const btnArea = document.getElementById('startBtnArea');
+            btnArea.style.opacity = '0';
+            btnArea.style.transform = 'translate(-50%, -100%) scale(0.8)';
+            document.getElementById('mainTree').style.marginTop = '-80px';
+            document.getElementById('mainTree').style.transition = 'all 1s ease';
+
+
+            // 2. 显示信件卡片 (延时一点点)
+            setTimeout(() => {
+                 btnArea.style.display = 'none'; // 完全移除按钮
+                 document.getElementById('letterCard').classList.add('show');
+                 // 3. 开始打字
+                 setTimeout(typeWriter, 800);
+            }, 500);
+        }
+
+
+        // --- 3. 打字机逻辑 ---
+        let charIndex = 0;
+        const typeWriterElement = document.getElementById("typewriter");
+
+        function typeWriter() {
+            if (charIndex < config.loveLetter.length) {
+                typeWriterElement.innerHTML += config.loveLetter.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, config.typeSpeed + Math.random() * 50); // 加入随机延迟让打字更自然
+            }
+        }
+
+        // --- 4. 雪花特效 (保持不变) ---
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        canvas.width = width; height = height;
+
+        const flakes = [];
+        for(let i = 0; i < 120; i++) { // 增加雪花数量
+            flakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 3 + 1,
+                d: Math.random() + 0.3,
+                drift: Math.random() * 1 - 0.5 // 加入左右飘移
+            });
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            // 使用径向渐变画雪花，看起来更柔和
+            for(let i = 0; i < flakes.length; i++) {
+                let f = flakes[i];
+                let grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+                grad.addColorStop(0, "rgba(255, 255, 255, 0.9)");
+                grad.addColorStop(1, "rgba(255, 255, 255, 0.1)");
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+                ctx.fill();
+            }
+            moveSnow();
+        }
+
+        function moveSnow() {
+            for(let i = 0; i < flakes.length; i++) {
+                let f = flakes[i];
+                f.y += f.d;
+                f.x += f.drift + Math.sin(f.y * 0.02) * 0.3; // 更自然的飘动
+                if(f.y > height) {
+                    flakes[i] = { x: Math.random() * width, y: -10, r: f.r, d: f.d, drift: f.drift };
+                }
+            }
+        }
+        setInterval(drawSnow, 25);
+
+        window.onresize = function() {
+            width = window.innerWidth; height = window.innerHeight;
+            canvas.width = width; canvas.height = height;
+        }
+    </script>
+</body>
+</html>
